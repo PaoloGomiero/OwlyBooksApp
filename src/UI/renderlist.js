@@ -1,23 +1,17 @@
-export function renderList(books) {
-  const container = document.querySelector('#results');
+export function renderList(books, container, onSelect) {
+  container.innerHTML = "";
 
-  // If no results
-  if (!books || books.length === 0) {
-    container.innerHTML = `<p>No results found.</p>`;
-    return;
-  }
+  books.forEach(book => {
+    const card = document.createElement("div");
+    card.className = "book-card";
 
-  container.innerHTML = `
-    <ul>
-      ${books
-        .map(
-          (book) => `
-        <li class="book-item" data-key="${book.key}">
-          ${book.title}
-        </li>
-      `
-        )
-        .join('')}
-    </ul>
-  `;
+    card.innerHTML = `
+      <h3>${book.title}</h3>
+    `;
+
+    card.addEventListener("click", () => onSelect(book.key));
+
+    container.appendChild(card);
+  });
 }
+

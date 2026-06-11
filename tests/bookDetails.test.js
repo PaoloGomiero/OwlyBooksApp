@@ -1,24 +1,32 @@
-import { describe, it, expect, vi } from 'vitest';
-import axios from 'axios';
-import { fetchBookDetails } from '../src/api/bookService.js';
+import { describe, it, expect, vi, beforeEach } from "vitest";
+import axios from "axios";
+import { getBookDetails } from "../src/api/bookService.js";
 
-// Mock di axios
-vi.mock('axios');
+vi.mock("axios");
 
-describe('fetchBookDetails', () => {
-  it('dovrebbe essere una funzione', () => {
-    expect(typeof fetchBookDetails).toBe('function');
+beforeEach(() => {
+  vi.clearAllMocks();
+});
+
+describe("getBookDetails", () => {
+  it("should be a function", () => {
+    expect(typeof getBookDetails).toBe("function");
   });
 
-  it('dovrebbe restituire un oggetto con almeno un titolo', async () => {
-    // Risposta finta dell'API
+  it("should return a book details object", async () => {
     axios.get.mockResolvedValue({
-      data: { title: 'Libro di Test' }
+      data: {
+        title: "Detail Book",
+        authors: [{ name: "Jane Doe" }],
+        first_publish_date: "2001"
+      }
     });
 
-    const result = await fetchBookDetails('/works/OL45883W');
+    const result = await getBookDetails("/works/OL45883W");
 
-    expect(result).toBeTypeOf('object');
-    expect(result.title).toBeDefined();
+    expect(result).toBeTypeOf("object");
+    expect(result.title).toBe("Detail Book");
+    expect(result.authors[0].name).toBe("Jane Doe");
+    expect(result.first_publish_date).toBe("2001");
   });
 });

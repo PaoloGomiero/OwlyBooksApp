@@ -1,25 +1,46 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Owly-Books</title>
-  </head>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Owly Books – Cerca libri per genere</title>
 
-  <body>
-    <header class="app-header">
-      <h1>Owly – Books</h1>
-      <p class="subtitle">Library catalogue — insert a genre and find the book</p>
-    </header>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
 
-    <div class="search-bar">
-      <input id="categoryInput" placeholder="Insert category" />
-      <button id="searchBtn">Search</button>
-    </div>
+<body>
 
-    <div id="results"></div>
+  <header class="app-header">
+    <h1>Owly Books</h1>
+    <h2> Search books by genre</h2>
+  </header>
 
-    <script type="module" src="/src/main.js"></script>
-  </body>
+  <div class="search-bar">
+    <input 
+      id="searchInput" 
+      type="text" 
+      placeholder="Insert category" 
+      aria-label="Search category"
+    >
+    <button 
+      id="searchButton" 
+      aria-label="Search books"
+    >
+      Search
+    </button>
+  </div>
+
+  <div id="controls"></div>
+
+  <div id="loader" class="loader"></div>
+
+  
+  <div id="results" aria-live="polite"></div>
+
+  
+  <div id="details"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
 </html>
